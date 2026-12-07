@@ -1,0 +1,137 @@
+{
+  "terms": [
+    {
+      "term": "Focus restoration",
+      "meaning": "Return keyboard or remote focus to the exact control that had it before navigation.",
+      "when": "Returning from a player, menu, details view, or dialog.",
+      "example": "After Back from playback, restore focus to the exact search result that launched it.",
+      "cues": [["back", "return", "close the dialog", "come back"], ["focus", "selected", "highlighted", "remote", "same result", "where i was", "where they were", "where you were"]]
+    },
+    {
+      "term": "Scroll restoration",
+      "meaning": "Return a view to its previous scroll position when the user returns to it.",
+      "when": "A list or search screen should stay in place across navigation.",
+      "example": "After returning to the results, preserve the previous scroll position.",
+      "cues": [["back", "return", "reopen", "come back"], ["scroll", "where i was", "where they were", "where you were", "same spot", "at the top"]]
+    },
+    {
+      "term": "Layout shift",
+      "meaning": "Visible elements move unexpectedly when content, fonts or images arrive.",
+      "when": "Controls or content change position as the view loads.",
+      "example": "Reserve space for artwork so the Watch button stays in place as images load.",
+      "cues": [["jump", "jumps", "jumping", "moves", "shifts", "pushes down"], ["loads", "loading", "images", "artwork", "font", "results", "buttons"]]
+    },
+    {
+      "term": "Visual hierarchy",
+      "meaning": "Size, spacing, placement and contrast guide the eye toward what matters first.",
+      "when": "Choosing a layout or deciding which actions should feel primary.",
+      "example": "Make Watch the first action people notice and reduce the emphasis on Settings.",
+      "cues": [["button", "primary", "title", "heading", "layout", "option", "actions"], ["prominent", "prominence", "emphasis", "stands out", "stand out", "notice first", "competing", "hard to tell", "buried"]]
+    },
+    {
+      "term": "Information scent",
+      "meaning": "A label or preview gives people enough clues to predict what they will find after clicking.",
+      "when": "Feedback says category labels, cards or navigation leave people guessing.",
+      "example": "Label each result with Live, Catch-up or VOD so users know what opening it will offer.",
+      "cues": [["label", "labels", "category", "card", "navigation", "menu"], ["guess", "what happens", "where it goes", "where it leads", "what it does", "what i will get"]]
+    },
+    {
+      "term": "Progressive disclosure",
+      "meaning": "Keep common actions visible and reveal advanced options when people need them.",
+      "when": "A screen is crowded because every option is visible at once.",
+      "example": "Show language and content filters first, with the remaining filters behind More options.",
+      "cues": [["advanced", "filters", "settings", "options", "details"], ["hide", "reveal", "only when", "on demand", "too cluttered", "too many", "more options"]]
+    },
+    {
+      "term": "10-foot UI",
+      "meaning": "An interface readable and operable from across a room using a remote.",
+      "when": "Comparing TV layouts for legibility, focus and navigation at viewing distance.",
+      "example": "Review label size and focus visibility from the sofa using only the TV remote.",
+      "cues": [["sofa", "couch", "across the room", "viewing distance", "from a distance"], ["labels", "text", "font", "read", "remote", "focus", "tv"]]
+    },
+    {
+      "term": "Spatial navigation",
+      "meaning": "Move focus between visible controls with up, down, left and right.",
+      "when": "Directional controls on a TV need predictable movement between results and rows.",
+      "example": "Pressing Right should focus the next tile in that row, and Down should reach the nearest tile below.",
+      "cues": [["remote", "d pad", "arrow keys", "directional"], ["left", "right", "up and down", "next tile", "focus order", "next row"]]
+    },
+    {
+      "term": "Graceful degradation",
+      "meaning": "Keep the parts that still work usable when a dependency or feature is unavailable.",
+      "when": "Handling offline services, missing media data, or unavailable captions.",
+      "example": "If artwork is unavailable, show text results and keep Search and Watch usable.",
+      "cues": [["offline", "unavailable", "fails", "drops", "goes down", "missing", "timeout"], ["still work", "still use", "still show", "keep working", "remain usable", "fallback", "keep browsing"]]
+    },
+    {
+      "term": "Perceived latency",
+      "meaning": "How long a wait feels to the user based on when they see useful feedback.",
+      "when": "An interaction feels slow even when the actual backend time cannot change much.",
+      "example": "Acknowledge Watch immediately, then measure time to the first useful state separately from time to playback.",
+      "cues": [["feels slow", "feels faster", "responsive", "wait", "waiting"], ["feedback", "loading", "spinner", "instant", "button", "search"]]
+    },
+    {
+      "term": "Reduced motion",
+      "meaning": "Use a simpler animation when the user prefers less motion.",
+      "when": "A transition or UI effect is distracting or can make someone uncomfortable.",
+      "example": "Respect the device motion preference and use a simple change in opacity where motion is reduced.",
+      "cues": [["animation", "animations", "motion", "transition"], ["dizzy", "distracting", "accessibility", "sensitive", "device preference"]]
+    },
+    {
+      "term": "Optimistic UI",
+      "meaning": "Show the expected result immediately and reconcile it when the server responds.",
+      "when": "A reversible action like saving a favourite should feel instant.",
+      "example": "Show the item as saved immediately and restore the previous state if saving fails.",
+      "cues": [["immediately", "instant", "straight away", "before the server"], ["favourite", "favorite", "saved", "toggle", "like button", "roll back"]]
+    },
+    {
+      "term": "Stale response",
+      "meaning": "A result arrives late and no longer belongs to the current request or selection.",
+      "when": "Rapid searches or playback selection can complete out of order.",
+      "example": "When the old search returns after the new search, keep the new results visible.",
+      "cues": [["search", "watch", "request", "selection", "callback"], ["late response", "comes back late", "out of order", "old response", "returns after", "wrong result", "wrong channel"]]
+    },
+    {
+      "term": "Invariant",
+      "meaning": "A condition that must hold for every valid state or sequence in the scope of the check.",
+      "when": "Verifying properties such as only the current playback attempt owning the screen.",
+      "example": "Assert that every completion leaves the newest active attempt in control.",
+      "cues": [["state", "sequence", "order", "request", "playback", "rule"], ["always true", "must always", "must never", "every possible", "under any ordering"]]
+    },
+    {
+      "term": "Test oracle",
+      "meaning": "An independent way to decide what result a test should expect.",
+      "when": "Checking that tests express behaviour independently of the implementation.",
+      "example": "Compare the playback module against a small independent model of the intended state transitions.",
+      "cues": [["test", "tests", "assertion", "expected result"], ["independent", "testing itself", "same code", "copies the implementation", "proving the tests"]]
+    },
+    {
+      "term": "Ablation study",
+      "meaning": "Remove one ingredient and measure how the result changes while holding the rest fixed.",
+      "when": "Testing whether a skill, rule, or extra context improves outcomes.",
+      "example": "Compare the same task with and without the skill using the same model and acceptance checks.",
+      "cues": [["skill", "skills", "rules", "instructions", "context"], ["with and without", "remove", "taking out", "adds value", "makes a difference", "is useful", "comparing"]]
+    },
+    {
+      "term": "Idempotency",
+      "meaning": "Repeating the same operation leaves the intended result the same as doing it once.",
+      "when": "A save, task submission or external operation can be retried or delivered twice.",
+      "example": "Retrying the same submission must create one job and return the same job identifier.",
+      "cues": [["retry", "retries", "twice", "repeat", "duplicate", "resubmit"], ["save", "create", "job", "submission", "request", "same result"]]
+    },
+    {
+      "term": "Durable execution",
+      "meaning": "Keep enough state for work to resume correctly after an interruption.",
+      "when": "An agent job or long-running check should survive sleep, restarts, or process failure.",
+      "example": "Restart the runner halfway through a job and show that it resumes from the last completed step.",
+      "cues": [["job", "task", "runner", "agent", "workflow"], ["resume", "restart", "checkpoint", "laptop sleeps", "machine goes down", "after a crash"]]
+    },
+    {
+      "term": "Blast radius",
+      "meaning": "The people, systems or behaviours that could be affected if a change goes wrong.",
+      "when": "Explaining why a small-looking PR still needs extra review.",
+      "example": "Describe which viewers and playback paths this change could affect, and how to roll it back.",
+      "cues": [["merge", "pr", "pull request", "change", "deployment"], ["what it could break", "how much it affects", "risk", "rollback", "could affect", "breaks other"]]
+    }
+  ]
+}
